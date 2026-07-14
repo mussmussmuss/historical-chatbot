@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>역사의 대화</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+KR:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 선택 화면: 첫 뷰포트 = 브랜드 + 한 문장 + 인물 고르기 -->
+  <section id="select-view" class="view select-view" aria-label="인물 선택">
+    <header class="hero">
+      <p class="hero-mark">ARCHIVE · SALON</p>
+      <h1 class="brand">역사의 대화</h1>
+      <p class="hero-lead">사라진 시대의 목소리와, 지금 이 책상 위에서 이야기를 나눕니다.</p>
+    </header>
+
+    <div class="figure-rail" id="figure-rail" role="listbox" aria-label="역사 인물"></div>
+
+    <p class="hint" id="select-hint">인물을 고르면 대화가 시작됩니다.</p>
+  </section>
+
+  <!-- 채팅 화면 -->
+  <section id="chat-view" class="view chat-view hidden" aria-label="대화">
+    <header class="chat-bar">
+      <button type="button" class="back-btn" id="back-btn" aria-label="인물 다시 고르기">← 인물 다시 고르기</button>
+      <div class="chat-identity">
+        <h2 id="figure-name">—</h2>
+        <p id="figure-meta">—</p>
+      </div>
+    </header>
+
+    <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
+
+    <form class="composer" id="composer">
+      <label class="sr-only" for="message-input">메시지</label>
+      <textarea
+        id="message-input"
+        rows="1"
+        maxlength="4000"
+        placeholder="무엇을 여쭙고 싶으신가요?"
+        autocomplete="off"
+      ></textarea>
+      <button type="submit" id="send-btn">보내기</button>
+    </form>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
